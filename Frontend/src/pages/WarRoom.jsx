@@ -35,11 +35,8 @@ export default function WarRoom() {
     addToast,
     addLiveEvent,
     backendStatus,
-    busyAction,
     liveExecution,
-    liveStrategy,
     runRealWarRoom,
-    approveRealStrategy,
   } = useApp();
 
   const [simState, setSimState] = useState("Completed"); // Idle | Running | Paused | Completed

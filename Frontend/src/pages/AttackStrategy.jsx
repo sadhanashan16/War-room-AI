@@ -40,10 +40,6 @@ export default function AttackStrategy() {
     customArmy,
     setCustomArmy,
     addToast,
-    backendStatus,
-    liveStrategy,
-    runRealWarRoom,
-    busyAction,
   } = useApp();
 
   const totalHousing = customArmy.reduce((sum, item) => {

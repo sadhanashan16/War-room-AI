@@ -6,11 +6,15 @@ import logging
 import random
 
 from app.core.config import settings
-from app.integrations.vision.base import (
-    DetectedStructure, VisionAnalyzer, VisionInput, VisionNotConfigured, VisionOutput,
-)
-from app.integrations.vision import opencv_processor as cvp
 from app.integrations.vision import ocr_trainer
+from app.integrations.vision import opencv_processor as cvp
+from app.integrations.vision.base import (
+    DetectedStructure,
+    VisionAnalyzer,
+    VisionInput,
+    VisionNotConfigured,
+    VisionOutput,
+)
 from app.utils.game_knowledge import CORE_STRUCTURES, DEFENSES
 
 logger = logging.getLogger(__name__)
@@ -63,9 +67,9 @@ class MockVisionAnalyzer(VisionAnalyzer):
             if data.image_path:
                 with open(data.image_path, "rb") as fh:
                     seed_src = hashlib.sha256(fh.read()).hexdigest()
-        except OSError:
-            pass
-        rng = random.Random(seed_src)
+        except OSError as exc:
+            logger.debug("Falling back to path-based seed: %s", exc)
+        rng = random.Random(seed_src)  # noqa: S311 - deterministic mock data, not security-sensitive
         available = [n for n, d in DEFENSES.items() if d["min_th"] <= data.town_hall_level]
         structures = list(manual)
         manual_types = {s.structure_type for s in manual}

@@ -5,7 +5,7 @@ def test_performance_behavior_and_adaptive_recommendations(client, auth, auth2, 
         "troop_composition": {"Pekka": 4, "Wizard": 8}, "spells": {"Rage": 3},
     }).json()["data"]
 
-    for idx, (res, stars, dest, mistakes) in enumerate([
+    for _idx, (res, stars, dest, mistakes) in enumerate([
         ("win", 3, 100.0, []),
         ("loss", 1, 58.0, ["late_freeze"]),
     ], start=1):

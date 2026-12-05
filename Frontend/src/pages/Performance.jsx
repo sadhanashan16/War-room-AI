@@ -31,7 +31,7 @@ const RANGES = [
 ];
 
 export default function Performance() {
-  const { backendStatus, livePerformance } = useApp();
+  const { livePerformance } = useApp();
   const [range, setRange] = useState("30d");
   const baseData = PERFORMANCE_BY_RANGE[range] || PERFORMANCE_BY_RANGE["30d"];
   const data = livePerformance?.total_attacks > 0

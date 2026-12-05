@@ -6,8 +6,6 @@ import logging
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.orchestration.debate import MAX_ALLOWED_REVISION_ROUNDS
-from app.orchestration.workflow import build_war_room_graph
 from app.core.config import settings
 from app.database.session import utcnow
 from app.integrations.llm.provider import LLMProvider, get_llm_provider
@@ -22,6 +20,8 @@ from app.models import (
     StrategyExplanation,
     User,
 )
+from app.orchestration.debate import MAX_ALLOWED_REVISION_ROUNDS
+from app.orchestration.workflow import build_war_room_graph
 from app.repositories import Repository
 from app.schemas.strategy import WarRoomRunIn
 from app.services.base_service import AnalysisService, BaseService

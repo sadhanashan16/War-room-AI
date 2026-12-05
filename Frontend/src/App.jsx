@@ -1,28 +1,37 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AppProvider, useApp } from "./context/AppContext";
 import { GameLayout } from "./components/layout/GameLayout";
 import { ToastContainer } from "./components/common/ToastContainer";
 
-import LandingPage from "./pages/LandingPage";
-import LoginPage from "./pages/LoginPage";
-import Dashboard from "./pages/Dashboard";
-import BaseAnalysis from "./pages/BaseAnalysis";
-import AttackStrategy from "./pages/AttackStrategy";
-import AttackBlueprint from "./pages/AttackBlueprint";
-import BattleCompanionPage from "./pages/BattleCompanionPage";
-import AttackProgress from "./pages/AttackProgress";
-import WarRoom from "./pages/WarRoom";
-import LiveWarRoom from "./pages/LiveWarRoom";
-import ExplainableAI from "./pages/ExplainableAI";
-import Performance from "./pages/Performance";
-import BehaviorAnalysis from "./pages/BehaviorAnalysis";
-import AdaptiveRecommendations from "./pages/AdaptiveRecommendations";
-import AttackHistory from "./pages/AttackHistory";
-import VillageProgression from "./pages/VillageProgression";
-import UpgradeAdvisor from "./pages/UpgradeAdvisor";
-import UpgradePlanner from "./pages/UpgradePlanner";
-import { PlayerProfile, SettingsPage } from "./pages/ProfileSettings";
+const LandingPage = lazy(() => import("./pages/LandingPage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const BaseAnalysis = lazy(() => import("./pages/BaseAnalysis"));
+const AttackStrategy = lazy(() => import("./pages/AttackStrategy"));
+const AttackBlueprint = lazy(() => import("./pages/AttackBlueprint"));
+const BattleCompanionPage = lazy(() => import("./pages/BattleCompanionPage"));
+const AttackProgress = lazy(() => import("./pages/AttackProgress"));
+const WarRoom = lazy(() => import("./pages/WarRoom"));
+const LiveWarRoom = lazy(() => import("./pages/LiveWarRoom"));
+const ExplainableAI = lazy(() => import("./pages/ExplainableAI"));
+const Performance = lazy(() => import("./pages/Performance"));
+const BehaviorAnalysis = lazy(() => import("./pages/BehaviorAnalysis"));
+const AdaptiveRecommendations = lazy(() => import("./pages/AdaptiveRecommendations"));
+const AttackHistory = lazy(() => import("./pages/AttackHistory"));
+const VillageProgression = lazy(() => import("./pages/VillageProgression"));
+const UpgradeAdvisor = lazy(() => import("./pages/UpgradeAdvisor"));
+const UpgradePlanner = lazy(() => import("./pages/UpgradePlanner"));
+const PlayerProfile = lazy(() => import("./pages/ProfileSettings").then((m) => ({ default: m.PlayerProfile })));
+const SettingsPage = lazy(() => import("./pages/ProfileSettings").then((m) => ({ default: m.SettingsPage })));
+
+function PageFallback() {
+  return (
+    <div role="status" aria-live="polite" className="min-h-[40vh] flex items-center justify-center text-[#FFD97D] font-display text-xl">
+      Loading...
+    </div>
+  );
+}
 
 function RequireAuth({ children }) {
   const { isAuthenticated, authChecked } = useApp();
@@ -30,7 +39,7 @@ function RequireAuth({ children }) {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-coc-meadow flex items-center justify-center text-[#FFD97D] font-display text-2xl">
+      <div role="status" aria-live="polite" className="min-h-screen bg-coc-meadow flex items-center justify-center text-[#FFD97D] font-display text-2xl">
         Loading War Room...
       </div>
     );
@@ -45,6 +54,7 @@ export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
+        <Suspense fallback={<PageFallback />}>
         <Routes>
           {/* Public Pages */}
           <Route path="/" element={<LandingPage />} />
@@ -93,6 +103,7 @@ export default function App() {
             }
           />
         </Routes>
+        </Suspense>
         <ToastContainer />
       </BrowserRouter>
     </AppProvider>

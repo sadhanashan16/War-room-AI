@@ -32,7 +32,7 @@ export function setToken(token, remember = true) {
   }
 }
 
-export async function apiRequest(path, { method = "GET", body = null, isForm = false, retryAuth = true } = {}) {
+export async function apiRequest(path, { method = "GET", body = null, isForm = false } = {}) {
   const token = getToken();
   const headers = {};
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -66,7 +66,6 @@ export async function login(username, password, remember = true) {
   const data = await apiRequest("/api/v1/auth/login", {
     method: "POST",
     body: { username, password },
-    retryAuth: false,
   });
   setToken(data.access_token, remember);
   return data;
@@ -76,7 +75,6 @@ export async function register(email, username, password, fullName = "War Room C
   const data = await apiRequest("/api/v1/auth/register", {
     method: "POST",
     body: { email, username, password, full_name: fullName },
-    retryAuth: false,
   });
   setToken(data.access_token, remember);
   return data;
@@ -87,7 +85,7 @@ export async function fetchCurrentUser() {
 }
 
 export async function refreshAuthToken() {
-  const data = await apiRequest("/api/v1/auth/refresh", { method: "POST", retryAuth: false });
+  const data = await apiRequest("/api/v1/auth/refresh", { method: "POST" });
   if (data?.access_token) {
     const inLocal = Boolean(localStorage.getItem(TOKEN_KEY));
     setToken(data.access_token, inLocal);

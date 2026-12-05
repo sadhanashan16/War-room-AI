@@ -9,7 +9,14 @@ from app.agents.adaptive_agent import (
     compute_attack_reward,
 )
 from app.intelligence.reinforcement_learning.interface import RLState, compute_reward
-from app.models import Battle, PlayerPreference, PlayerProfile, RecommendationFeedback, RecommendationHistory, RLExperience
+from app.models import (
+    Battle,
+    PlayerPreference,
+    PlayerProfile,
+    RecommendationFeedback,
+    RecommendationHistory,
+    RLExperience,
+)
 
 
 class AdaptationEngine:

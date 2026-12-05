@@ -8,7 +8,6 @@ from sqlalchemy.orm import Session
 
 from app.agents.adaptive_agent import AdaptiveIntelligenceAgent
 from app.intelligence.adaptation.engine import AdaptationEngine
-from app.intelligence.personalization.engine import generate_personalized_recommendations
 from app.models import (
     AttackHistory,
     Battle,

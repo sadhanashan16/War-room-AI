@@ -188,6 +188,8 @@ const USPS = [
   },
 ];
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -700,7 +702,7 @@ export default function LandingPage() {
         </div>
 
         <div className="max-w-7xl mx-auto mt-8 pt-5 border-t border-[#497A4A]/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-[#9FC29F]">
-          <p>© {new Date().getFullYear()} WARROOM AI — Clash of Clans AI War Room.</p>
+          <p>© {CURRENT_YEAR} WARROOM AI — Clash of Clans AI War Room.</p>
           <p>Built with React, FastAPI, LangGraph Multi-Agent Orchestration & OpenCV.</p>
         </div>
       </footer>

@@ -3,7 +3,6 @@ import asyncio
 
 from app.automation.registry import JobRegistry, JobSpec
 from app.automation.scheduler import AutomationScheduler
-from app.automation.service import AutomationService
 from app.database.session import SessionLocal
 
 
@@ -64,7 +63,7 @@ def test_automation_api_jobs_history_isolation_and_ws(client, auth, auth2, playe
         "builders_available": 3,
         "buildings": [{"name": "Laboratory", "level": 9, "category": "army"}],
     })
-    base_id = client.post("/api/v1/bases", headers=auth, json={"town_hall_level": 12}).json()["data"]["id"]
+    client.post("/api/v1/bases", headers=auth, json={"town_hall_level": 12}).json()["data"]["id"]
     strat = client.post("/api/v1/strategies", headers=auth, json={
         "name": "Hybrid (Hog-Miner)", "attack_style": "hybrid", "troop_composition": {"Hog Rider": 12},
     }).json()["data"]

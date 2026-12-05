@@ -58,9 +58,9 @@ class BaseService:
         ref = storage.save(data, user.id, real_type)
         try:
             stats = cvp.image_stats(str(storage.local_path(ref)))
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
             storage.delete(ref)
-            raise ValidationAppError("Image could not be decoded")
+            raise ValidationAppError("Image could not be decoded") from exc
         if base.image_path:
             storage.delete(base.image_path)
         base.image_path = ref

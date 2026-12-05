@@ -39,6 +39,11 @@ class ForbiddenError(AppError):
     code = "forbidden"
 
 
+class TooManyRequestsError(AppError):
+    status_code = 429
+    code = "too_many_requests"
+
+
 class ValidationAppError(AppError):
     status_code = 422
     code = "validation_error"

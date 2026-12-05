@@ -26,9 +26,6 @@ export default function AttackProgress() {
     setCompanionMinimized,
     activeStrategy,
     addToast,
-    backendStatus,
-    liveBattle,
-    liveStrategy,
   } = useApp();
 
   const [manualDestruction, setManualDestruction] = useState(0);

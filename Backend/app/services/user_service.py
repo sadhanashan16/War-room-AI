@@ -4,10 +4,15 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.exceptions import AuthError, ConflictError, NotFoundError
-from app.core.security import create_access_token, hash_password, verify_password
+from app.core.security import burn_password_check, create_access_token, hash_password, verify_password
 from app.models import PlayerPreference, PlayerProfile, User
 from app.schemas.user import (
-    PasswordChange, PlayerPreferenceIn, PlayerProfileCreate, PlayerProfileUpdate, UserCreate, UserUpdate,
+    PasswordChange,
+    PlayerPreferenceIn,
+    PlayerProfileCreate,
+    PlayerProfileUpdate,
+    UserCreate,
+    UserUpdate,
 )
 
 
@@ -33,7 +38,10 @@ class AuthService:
         user = self.db.scalar(
             select(User).where(or_(User.username == username, User.email == username.lower()))
         )
-        if not user or not verify_password(password, user.hashed_password):
+        if user is None:
+            burn_password_check(password)
+            raise AuthError("Incorrect username or password")
+        if not verify_password(password, user.hashed_password):
             raise AuthError("Incorrect username or password")
         if not user.is_active:
             raise AuthError("User is inactive")

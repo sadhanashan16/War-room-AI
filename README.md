@@ -248,3 +248,35 @@ To transform how Clash of Clans players approach strategy by combining multi-age
 ---
 
 *Disclaimer: WARROOM AI is an independent fan-made project inspired by Clash of Clans. It is not affiliated with, endorsed by, or officially connected to Supercell. Clash of Clans and its associated assets are trademarks of Supercell.*
+
+
+---
+
+## 🧪 Testing & Quality
+
+```bash
+# Backend (pytest + coverage gate of 80%, ruff lint)
+cd Backend && pip install -r requirements-dev.txt
+ruff check app tests && pytest
+
+# Frontend (Vitest + Testing Library, oxlint, production build)
+cd Frontend && npm ci
+npm run lint && npm test && npm run build
+```
+
+Continuous integration (`.github/workflows/ci.yml`) runs all of the above plus `pip-audit` / `npm audit` on every push and pull request.
+
+## 🔐 Security
+
+Passwords are bcrypt-hashed, JWTs carry issuer/type/expiry claims, login is protected against brute force, uploads are validated by magic bytes, security headers are set on every response and the app refuses to start in production with a weak secret. See [SECURITY.md](SECURITY.md) for the full list and a production checklist.
+
+## ♿ Accessibility
+
+Skip-to-content link, landmark regions, labelled forms and dialogs, `aria-live` notifications, accessible progress bars, visible keyboard focus and `prefers-reduced-motion` support.
+
+## 🐳 Docker
+
+```bash
+cd Backend && docker build -t warroom-api .
+docker run -p 8000:8000 -e JWT_SECRET_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(48))") warroom-api
+```

@@ -1,9 +1,13 @@
 """Real Windows OCR + OpenCV/scikit-learn trained Clash of Clans map patch classifier."""
 from __future__ import annotations
 
+import hashlib
+import hmac
 import logging
 import pickle
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -103,8 +107,9 @@ def train_map_classifier(save_path: Path = MODEL_PATH, samples_per_class: int = 
     val_acc = float(clf.score(X_val, y_val))
 
     save_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(save_path, "wb") as fh:
-        pickle.dump({"model": clf, "classes": list(clf.classes_), "val_accuracy": val_acc}, fh)
+    blob = pickle.dumps({"model": clf, "classes": list(clf.classes_), "val_accuracy": val_acc})
+    save_path.write_bytes(blob)
+    _checksum_path(save_path).write_text(hashlib.sha256(blob).hexdigest())
 
     return {
         "model_path": str(save_path),
@@ -114,18 +119,41 @@ def train_map_classifier(save_path: Path = MODEL_PATH, samples_per_class: int = 
     }
 
 
+def _checksum_path(model_path: Path) -> Path:
+    return model_path.with_suffix(model_path.suffix + ".sha256")
+
+
+def _load_verified_model(model_path: Path) -> RandomForestClassifier | None:
+    """Unpickle only models whose SHA-256 matches the checksum written at training time.
+
+    ``pickle`` can execute arbitrary code, so a tampered or unverified file is never loaded.
+    """
+    sum_path = _checksum_path(model_path)
+    if not model_path.is_file() or not sum_path.is_file():
+        return None
+    blob = model_path.read_bytes()
+    if not hmac.compare_digest(hashlib.sha256(blob).hexdigest(), sum_path.read_text().strip()):
+        logger.warning("Model checksum mismatch for %s; retraining instead of loading it.", model_path)
+        return None
+    return pickle.loads(blob)["model"]  # noqa: S301 - integrity verified above
+
+
 def load_or_train_classifier() -> RandomForestClassifier:
-    if MODEL_PATH.is_file():
-        with open(MODEL_PATH, "rb") as fh:
-            payload = pickle.load(fh)
-            return payload["model"]
+    model = _load_verified_model(MODEL_PATH)
+    if model is not None:
+        return model
     train_map_classifier(MODEL_PATH)
-    with open(MODEL_PATH, "rb") as fh:
-        return pickle.load(fh)["model"]
+    model = _load_verified_model(MODEL_PATH)
+    if model is None:
+        raise RuntimeError("Trained classifier failed integrity verification")
+    return model
 
 
 def run_windows_ocr(image_path: str) -> dict[str, Any]:
     """Run built-in Windows.Media.Ocr on an image if available; graceful fallback otherwise."""
+    powershell = shutil.which("powershell") if sys.platform == "win32" else None
+    if powershell is None:
+        return {"ocr_engine": "unavailable", "ocr_text": ""}
     abs_path = str(Path(image_path).resolve()).replace("'", "''")
     ps_script = (
         "Add-Type -AssemblyName System.Runtime.WindowsRuntime; "
@@ -148,8 +176,8 @@ def run_windows_ocr(image_path: str) -> dict[str, Any]:
         "Write-Output $res.Text"
     )
     try:
-        proc = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", ps_script],
+        proc = subprocess.run(  # noqa: S603 - fixed executable, path is quoted and escaped
+            [powershell, "-NoProfile", "-Command", ps_script],
             capture_output=True,
             text=True,
             timeout=8,
@@ -230,5 +258,8 @@ def detect_map_structures(image_path: str, max_detections: int = 20) -> tuple[li
 
 
 if __name__ == "__main__":
+    from app.core.logging import setup_logging
+
+    setup_logging()
     summary = train_map_classifier()
-    print("Trained CoC Map Classifier:", summary)
+    logger.info("Trained CoC Map Classifier: %s", summary)

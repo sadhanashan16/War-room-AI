@@ -261,7 +261,7 @@ class BattleTacticianAgent:
 
         if llm is not None:
             prompt = f"Generate strategy (rev {revision_count}) for TH{scout_output.get('enemy_town_hall')} -> {top_name}."
-            for attempt in range(1, max_retries + 2):
+            for attempt in range(1, max_retries + 2):  # noqa: B007 - last value is reported after the loop
                 try:
                     resp = llm.complete_json("Battle Strategist Agent", prompt, {"strategy": top_name, "rev": revision_count})
                     narrative = resp.get("narrative") or narrative

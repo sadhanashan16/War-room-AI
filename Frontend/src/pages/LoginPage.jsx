@@ -199,6 +199,7 @@ export default function LoginPage() {
             {errorMsg && (
               <div
                 role="alert"
+                id="warroom-form-error"
                 className="rounded-xl bg-[#D84B42]/25 border-2 border-[#D84B42] px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm font-bold text-[#FFE3E1]"
               >
                 <AlertCircle className="w-4 h-4 text-[#FF9D96] shrink-0 mt-0.5" />
@@ -206,16 +207,18 @@ export default function LoginPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate aria-busy={submitting}>
               {/* Email / Identifier */}
               <div className="space-y-1.5">
                 <label htmlFor="warroom-email" className="block text-xs font-extrabold uppercase tracking-wider text-[#FFD97D]">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#E6CFAF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-[#E6CFAF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                   <input
                     id="warroom-email"
+                    aria-invalid={Boolean(errorMsg)}
+                    aria-describedby={errorMsg ? "warroom-form-error" : undefined}
                     type="email"
                     autoComplete="email"
                     value={email}
@@ -234,9 +237,11 @@ export default function LoginPage() {
                       Commander Username
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-[#E6CFAF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <User className="w-4 h-4 text-[#E6CFAF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                       <input
                         id="warroom-username"
+                    aria-invalid={Boolean(errorMsg)}
+                    aria-describedby={errorMsg ? "warroom-form-error" : undefined}
                         type="text"
                         autoComplete="username"
                         value={username}
@@ -254,6 +259,8 @@ export default function LoginPage() {
                     </label>
                     <input
                       id="warroom-fullname"
+                    aria-invalid={Boolean(errorMsg)}
+                    aria-describedby={errorMsg ? "warroom-form-error" : undefined}
                       type="text"
                       autoComplete="name"
                       value={fullName}
@@ -272,9 +279,11 @@ export default function LoginPage() {
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#E6CFAF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Lock className="w-4 h-4 text-[#E6CFAF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                   <input
                     id="warroom-password"
+                    aria-invalid={Boolean(errorMsg)}
+                    aria-describedby={errorMsg ? "warroom-form-error" : undefined}
                     type={showPassword ? "text" : "password"}
                     autoComplete={mode === "login" ? "current-password" : "new-password"}
                     value={password}
