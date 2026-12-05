@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: #203D2B;
+    color: #FFF9E8;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Lilita One', cursive;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* Grass meadow subtle checkerboard backdrop */
+  .bg-coc-meadow {
+    background-color: #315B35;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(117, 169, 71, 0.35) 0%, transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(117, 169, 71, 0.25) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(117, 169, 71, 0.14) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(117, 169, 71, 0.14) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(32, 61, 43, 0.18) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(32, 61, 43, 0.18) 25%, #2B5130 25%);
+    background-position: 0 0, 0 0, 28px 0, 28px 0, 0 0, 0 0;
+    background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px, 56px 56px, 56px 56px;
+  }
+
+  /* Wooden Clash panel with bevel highlight & border */
+  .coc-wood-panel {
+    background: linear-gradient(180deg, #7C4E32 0%, #6A3F26 100%);
+    border: 3px solid #A66B3D;
+    box-shadow: 0 5px 0 #3E2212, 0 10px 22px rgba(0, 0, 0, 0.4);
+    border-radius: 1rem;
+  }
+
+  /* Deep forest command panel */
+  .coc-forest-panel {
+    background: linear-gradient(180deg, #274A33 0%, #1C3625 100%);
+    border: 2.5px solid #497A4A;
+    box-shadow: 0 5px 0 #132519, 0 10px 22px rgba(0, 0, 0, 0.38);
+    border-radius: 1rem;
+  }
+
+  /* Stone-framed card */
+  .coc-stone-panel {
+    background: linear-gradient(180deg, #52575A 0%, #3C4043 100%);
+    border: 3px solid #85898B;
+    box-shadow: 0 5px 0 #26292B, 0 10px 20px rgba(0, 0, 0, 0.35);
+    border-radius: 1rem;
+  }
+
+  /* Warm parchment card for dense readable text */
+  .coc-parchment {
+    background: linear-gradient(180deg, #FFF7E2 0%, #EFE2C1 100%);
+    border: 3px solid #B77B25;
+    color: #352012;
+    box-shadow: 0 4px 0 #7C5116, 0 8px 18px rgba(0, 0, 0, 0.28);
+    border-radius: 0.9rem;
+  }
+
+  /* Text stroke like Clash of Clans UI titles */
+  .coc-text-shadow {
+    text-shadow: 0 2px 0 rgba(20, 14, 8, 0.85), 0 4px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  .coc-gold-text-shadow {
+    text-shadow: 0 2px 0 #6A4209, 0 3px 6px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Tactile Clash-style 3D button base */
+  .coc-btn {
+    @apply relative inline-flex items-center justify-center gap-2 font-extrabold uppercase tracking-wide rounded-xl transition-all duration-150 select-none active:translate-y-[3px];
+  }
+
+  .coc-btn-gold {
+    background: linear-gradient(180deg, #FFD86B 0%, #F5BD45 55%, #D99B26 100%);
+    border: 2.5px solid #FFEAA0;
+    color: #3D2207;
+    box-shadow: 0 4px 0 #9D6513, 0 6px 12px rgba(0, 0, 0, 0.35);
+  }
+  .coc-btn-gold:hover {
+    filter: brightness(1.06);
+  }
+  .coc-btn-gold:active {
+    box-shadow: 0 1px 0 #9D6513, 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .coc-btn-green {
+    background: linear-gradient(180deg, #8AC255 0%, #75A947 55%, #558630 100%);
+    border: 2.5px solid #B5DF86;
+    color: #FFFFFF;
+    text-shadow: 0 1.5px 0 #2A4B14;
+    box-shadow: 0 4px 0 #2F561A, 0 6px 12px rgba(0, 0, 0, 0.32);
+  }
+  .coc-btn-green:hover {
+    filter: brightness(1.06);
+  }
+  .coc-btn-green:active {
+    box-shadow: 0 1px 0 #2F561A;
+  }
+
+  .coc-btn-stone {
+    background: linear-gradient(180deg, #9EA3A6 0%, #7B8083 60%, #616669 100%);
+    border: 2.5px solid #BFC4C7;
+    color: #FFFFFF;
+    text-shadow: 0 1.5px 0 #2E3133;
+    box-shadow: 0 4px 0 #3E4244, 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  .coc-btn-stone:hover {
+    filter: brightness(1.06);
+  }
+  .coc-btn-stone:active {
+    box-shadow: 0 1px 0 #3E4244;
+  }
+
+  .coc-btn-red {
+    background: linear-gradient(180deg, #EE665E 0%, #D84B42 55%, #B5332B 100%);
+    border: 2.5px solid #FF9C96;
+    color: #FFFFFF;
+    text-shadow: 0 1.5px 0 #6A1712;
+    box-shadow: 0 4px 0 #7E1D17, 0 6px 12px rgba(0, 0, 0, 0.35);
+  }
+  .coc-btn-red:hover {
+    filter: brightness(1.06);
+  }
+  .coc-btn-red:active {
+    box-shadow: 0 1px 0 #7E1D17;
+  }
+
+  .coc-btn-wood {
+    background: linear-gradient(180deg, #A66B3D 0%, #86522C 60%, #70452B 100%);
+    border: 2.5px solid #C68B59;
+    color: #FFF9E8;
+    text-shadow: 0 1.5px 0 #3B2010;
+    box-shadow: 0 4px 0 #462716, 0 6px 12px rgba(0, 0, 0, 0.32);
+  }
+  .coc-btn-wood:hover {
+    filter: brightness(1.07);
+  }
+  .coc-btn-wood:active {
+    box-shadow: 0 1px 0 #462716;
+  }
+}
+
+/* Custom scrollbar with Clash wood/gold style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1A3323;
+}
+::-webkit-scrollbar-thumb {
+  background: #8D5836;
+  border-radius: 9999px;
+  border: 2px solid #1A3323;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B77B25;
+}
