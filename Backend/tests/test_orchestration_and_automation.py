@@ -1,5 +1,5 @@
 """Tests for app/orchestration and app/automation layer integration."""
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from app.automation.service import AutomationService
 from app.database.session import SessionLocal
@@ -48,7 +48,7 @@ def test_automation_jobs_with_services(client, auth, player):
         "buildings": [{"name": "Cannon", "level": 10, "category": "defense"}],
     })
     v = client.get("/api/v1/village", headers=auth).json()["data"]
-    past = (datetime.now(UTC) - timedelta(hours=5)).isoformat()
+    past = (datetime.now(timezone.utc) - timedelta(hours=5)).isoformat()
     client.post("/api/v1/village/upgrades/start", headers=auth, json={
         "kind": "building", "item_id": v["buildings"][0]["id"], "duration_hours": 1, "started_at": past,
     })

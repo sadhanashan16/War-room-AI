@@ -68,7 +68,7 @@ def run_chief_reviewer(state: WarRoomState, llm: LLMProvider, max_retries: int =
     llm_resp: dict[str, Any] = {}
     last_err = None
     attempt = 0
-    for attempt in range(1, max_retries + 2):  # noqa: B007 - last value is reported after the loop
+    for attempt in range(1, max_retries + 2):
         try:
             llm_resp = llm.complete_json("Chief Reviewer", prompt, {"summary": final_summary})
             last_err = None

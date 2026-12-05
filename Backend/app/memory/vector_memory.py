@@ -57,12 +57,12 @@ class VectorMemoryStore:
         dists = (res.get("distances") or [[]])[0]
         return [
             {"vector_id": i, "content": d, "metadata": m, "distance": dist}
-            for i, d, m, dist in zip(ids, docs, metas, dists, strict=False)
+            for i, d, m, dist in zip(ids, docs, metas, dists)
         ]
 
     def delete(self, vector_id: str) -> None:
         if self.available:
             try:
                 self._collection.delete(ids=[vector_id])
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("Vector delete failed for %s: %s", vector_id, exc)
+            except Exception:  # noqa: BLE001
+                pass

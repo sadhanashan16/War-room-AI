@@ -10,8 +10,8 @@ os.environ["COC_API_TOKEN"] = ""
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app import models as _models  # noqa: E402,F401
 from app.database.session import Base, engine  # noqa: E402
+from app import models as _models  # noqa: E402,F401
 from app.main import app as fastapi_app  # noqa: E402
 
 
@@ -20,15 +20,6 @@ def _db():
     Base.metadata.create_all(bind=engine)
     yield
     Base.metadata.drop_all(bind=engine)
-
-
-@pytest.fixture(autouse=True)
-def _reset_rate_limiter():
-    from app.core.rate_limit import login_limiter
-
-    login_limiter.clear_all()
-    yield
-    login_limiter.clear_all()
 
 
 @pytest.fixture

@@ -1,9 +1,7 @@
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
-from app.core.exceptions import AuthError
-from app.core.rate_limit import login_limiter
 from app.database.session import get_db
 from app.models import User
 from app.schemas.common import ApiResponse, ok
@@ -22,18 +20,10 @@ def register(data: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=ApiResponse[TokenOut])
-def login(data: UserLogin, request: Request, db: Session = Depends(get_db)):
-    """Login with username (or email) + password. Repeated failures are temporarily locked out."""
-    client_ip = request.client.host if request.client else "unknown"
-    key = f"{client_ip}:{data.username.strip().lower()}"
-    login_limiter.check(key)
+def login(data: UserLogin, db: Session = Depends(get_db)):
+    """Login with username (or email) + password."""
     svc = AuthService(db)
-    try:
-        user = svc.authenticate(data.username, data.password)
-    except AuthError:
-        login_limiter.record_failure(key)
-        raise
-    login_limiter.reset(key)
+    user = svc.authenticate(data.username, data.password)
     return ok({**svc.token_for(user), "user": UserOut.model_validate(user)})
 
 

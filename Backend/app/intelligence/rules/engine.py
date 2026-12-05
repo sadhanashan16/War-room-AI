@@ -8,6 +8,8 @@ Classifies rules into:
 """
 from __future__ import annotations
 
+from typing import Any
+
 from app.intelligence.knowledge.engine import GameKnowledgeEngine
 from app.schemas.intelligence_engines import RuleEvaluation
 

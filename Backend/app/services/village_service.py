@@ -1,7 +1,7 @@
 """Village progression tracker (manual input + JSON import; screenshot-ready)."""
 from __future__ import annotations
 
-from datetime import UTC, timedelta
+from datetime import timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -16,8 +16,9 @@ KIND_ATTR = {"building": "buildings", "troop": "troops", "hero": "heroes", "spel
 
 
 def _aware(dt):
+    from datetime import timezone
 
-    return dt if dt is None or dt.tzinfo else dt.replace(tzinfo=UTC)
+    return dt if dt is None or dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
 class VillageService:
@@ -81,7 +82,7 @@ class VillageService:
                                       category=i.get("category"), count=i.get("count"))
                         for i in payload[key] if i.get("village", "home") == "home"]
             lv = (payload.get("army_levels") or {}).get(levels_key or key, {})
-            return [VillageItemIn(name=name, level=level) for name, level in lv.items()]
+            return [VillageItemIn(name=n, level=l) for n, l in lv.items()]
 
         data = VillageIn(
             town_hall_level=payload.get("town_hall_level") or payload.get("townHallLevel") or 1,

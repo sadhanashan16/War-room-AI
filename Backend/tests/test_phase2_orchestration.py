@@ -4,6 +4,8 @@ from unittest.mock import patch
 from app.integrations.llm.provider import MockLLMProvider
 from app.orchestration.debate import should_revise
 from app.orchestration.workflow import build_war_room_graph
+from app.schemas.strategy import WarRoomRunIn
+from app.services.war_room_service import WarRoomService
 
 
 def test_complete_debate_structured_messages_and_persistence(client, auth, player):

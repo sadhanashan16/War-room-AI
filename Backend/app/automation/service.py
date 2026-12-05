@@ -63,8 +63,7 @@ class AutomationService:
     def set_job_enabled(self, user: User, job_name: str, enabled: bool, interval_seconds: int | None = None) -> AutomationJob:
         canonical = self._resolve_name(job_name)
         spec = job_registry.get(canonical)
-        if spec is None:
-            raise NotFoundError(f"Unknown automation job: {job_name}")
+        assert spec is not None
         row = job_registry.ensure_job_row(self.db, spec, user_id=user.id)
         row.enabled = enabled
         if interval_seconds is not None:

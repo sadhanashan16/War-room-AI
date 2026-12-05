@@ -23,8 +23,8 @@ def get_current_user(
     try:
         payload = decode_access_token(creds.credentials)
         user_id = int(payload["sub"])
-    except (jwt.PyJWTError, KeyError, ValueError) as exc:
-        raise AuthError("Invalid or expired token") from exc
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise AuthError("Invalid or expired token")
     user = db.get(User, user_id)
     if user is None or not user.is_active:
         raise AuthError("User not found or inactive")

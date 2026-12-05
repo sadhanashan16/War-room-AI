@@ -104,7 +104,7 @@ export function GameLayout({ children }) {
   const [notifOpen, setNotifOpen] = useState(false);
 
   const renderNavLinks = (isCollapsed = false, onNavigate) => (
-    <nav aria-label="Primary" className="space-y-4">
+    <div className="space-y-4">
       {NAV_GROUPS.map((group) => (
         <div key={group.title}>
           {!isCollapsed && (
@@ -130,7 +130,7 @@ export function GameLayout({ children }) {
                     } ${isCollapsed ? "justify-center px-2" : ""}`
                   }
                 >
-                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   {!isCollapsed && <span className="truncate">{item.label}</span>}
                 </NavLink>
               );
@@ -138,12 +138,11 @@ export function GameLayout({ children }) {
           </div>
         </div>
       ))}
-    </nav>
+    </div>
   );
 
   return (
     <div className="min-h-screen flex bg-coc-meadow text-[#FFF9E8]">
-      <a href="#main-content" className="skip-link">Skip to main content</a>
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:flex flex-col shrink-0 bg-[#1B3424] border-r-4 border-[#5C3A23] shadow-2xl transition-all duration-200 ${
@@ -217,9 +216,6 @@ export function GameLayout({ children }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation menu"
             className="fixed inset-0 z-50 lg:hidden bg-black/65 backdrop-blur-sm flex"
             onClick={() => setMobileOpen(false)}
           >
@@ -441,7 +437,7 @@ export function GameLayout({ children }) {
         </header>
 
         {/* Page Main Body with subtle route transition */}
-        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none p-4 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 10 }}

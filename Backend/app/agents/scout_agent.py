@@ -35,7 +35,7 @@ def dbscan_defensive_clusters(structures: list[dict[str, Any]], eps: float = 0.1
     for lbl in sorted(set(labels)):
         if lbl == -1:
             continue
-        members = [defs[i] for i, label in enumerate(labels) if label == lbl]
+        members = [defs[i] for i, l in enumerate(labels) if l == lbl]
         cx = round(float(np.mean([m["x"] for m in members])), 3)
         cy = round(float(np.mean([m["y"] for m in members])), 3)
         base_threat = sum(DEFENSES.get(m["structure_type"], {}).get("threat", 0.3) for m in members)
@@ -165,7 +165,7 @@ class ScoutAgent:
         attempt = 1
         if llm is not None:
             prompt = f"Scout enemy TH{th} base. High threats: {high_threats}. Weaknesses: {len(spatial['weaknesses'])}."
-            for attempt in range(1, max_retries + 2):  # noqa: B007 - last value is reported after the loop
+            for attempt in range(1, max_retries + 2):
                 try:
                     resp = llm.complete_json("Scout Agent", prompt, {"th": th, "weaknesses": spatial["weaknesses"]})
                     narrative = resp.get("narrative") or narrative

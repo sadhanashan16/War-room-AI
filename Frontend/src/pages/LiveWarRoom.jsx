@@ -36,8 +36,10 @@ export default function LiveWarRoom() {
     addToast,
     backendStatus,
     wsStatus,
+    busyAction,
     liveStrategy,
     runRealWarRoom,
+    approveRealStrategy,
   } = useApp();
 
   useEffect(() => {

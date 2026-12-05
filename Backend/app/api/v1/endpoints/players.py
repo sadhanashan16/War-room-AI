@@ -6,12 +6,7 @@ from app.database.session import get_db
 from app.models import User
 from app.schemas.common import ApiResponse, ok
 from app.schemas.user import (
-    ArmyLevels,
-    PlayerPreferenceIn,
-    PlayerPreferenceOut,
-    PlayerProfileCreate,
-    PlayerProfileOut,
-    PlayerProfileUpdate,
+    ArmyLevels, PlayerPreferenceIn, PlayerPreferenceOut, PlayerProfileCreate, PlayerProfileOut, PlayerProfileUpdate,
 )
 from app.services.user_service import PlayerService
 

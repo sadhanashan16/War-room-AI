@@ -136,7 +136,7 @@ class CriticVerificationAgent:
 
         if llm is not None:
             prompt = f"Critique {sname}: {len(risk_texts)} risks, hard_failed={hard_failed}, needs_revision={needs_revision}."
-            for attempt in range(1, max_retries + 2):  # noqa: B007 - last value is reported after the loop
+            for attempt in range(1, max_retries + 2):
                 try:
                     resp = llm.complete_json("Critic Agent", prompt, {"risks": risk_texts, "needs_revision": needs_revision})
                     narrative = resp.get("narrative") or narrative

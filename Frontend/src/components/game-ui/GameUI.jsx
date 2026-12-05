@@ -39,7 +39,6 @@ export function GameButton({
   };
   return (
     <button
-      type="button"
       disabled={disabled}
       className={`coc-btn ${variants[variant]} ${sizes[size]} ${
         disabled ? "opacity-50 cursor-not-allowed active:translate-y-0" : ""
@@ -72,7 +71,7 @@ export function GameBadge({ children, tone = "gold", className = "" }) {
   );
 }
 
-export function ProgressBar({ value = 0, max = 100, tone = "gold", height = "h-3", showLabel = false, label = "Progress" }) {
+export function ProgressBar({ value = 0, max = 100, tone = "gold", height = "h-3", showLabel = false }) {
   const pct = Math.min(100, Math.max(0, Math.round((value / max) * 100)));
   const fills = {
     gold: "from-[#FFE27A] to-[#D9961E]",
@@ -83,13 +82,7 @@ export function ProgressBar({ value = 0, max = 100, tone = "gold", height = "h-3
   };
   return (
     <div className="w-full">
-      <div
-        role="progressbar"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct}
-        className={`w-full ${height} rounded-full bg-[#132419] border border-[#3E6444] p-[2px] overflow-hidden shadow-coc-inset`}>
+      <div className={`w-full ${height} rounded-full bg-[#132419] border border-[#3E6444] p-[2px] overflow-hidden shadow-coc-inset`}>
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}
@@ -112,7 +105,7 @@ export function PageHeader({ breadcrumbs = [], title, subtitle, badge, actions }
     <div className="mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div>
         {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#CBE4B6] mb-1.5">
+          <nav className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#CBE4B6] mb-1.5">
             {breadcrumbs.map((bc, idx) => (
               <React.Fragment key={idx}>
                 {idx > 0 && <ChevronRight className="w-3.5 h-3.5 opacity-60" />}
@@ -159,16 +152,12 @@ export function GameModal({ open, onClose, title, children, maxWidth = "max-w-2x
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
           onClick={onClose}
-          onKeyDown={(e) => e.key === "Escape" && onClose()}
         >
           <motion.div
             initial={{ scale: 0.92, y: 16, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.94, y: 12, opacity: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
             className={`w-full ${maxWidth} coc-wood-panel p-5 max-h-[90vh] overflow-y-auto`}
             onClick={(e) => e.stopPropagation()}
           >
